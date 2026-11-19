@@ -27,6 +27,7 @@ data TextCommand = TextCommand
   , mScrollFrame :: Maybe (Float, Float) -- vertical cutoffs 'from' and 'to', in number of lines
   , mCursor      :: Maybe (Word, Word)
   , mWrapWidth   :: Maybe Float
+  , lineSpacing :: Float
   }
   deriving (Show, Eq, Generic)
   deriving anyclass Hashable

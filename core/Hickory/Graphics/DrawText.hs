@@ -25,6 +25,7 @@ textcommand = TextCommand
   , mScrollFrame = Nothing
   , mCursor = Nothing
   , mWrapWidth = Nothing
+  , lineSpacing = 0
   }
 
 squareIndices :: (Num a, Enum a, Ord a) => a -> ([a], a)

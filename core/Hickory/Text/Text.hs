@@ -35,7 +35,7 @@ data PrintedLine = PrintedLine
 type Kerned = ((Glyph, Maybe GlyphVerts), Float)
 
 transformTextCommandToVerts :: TextCommand -> Font -> (Int, [V3 Float], [V2 Float])
-transformTextCommandToVerts (TextCommand text align valign mCutoff mCursor mWrapWidth) Font {..}
+transformTextCommandToVerts (TextCommand text align valign mCutoff mCursor mWrapWidth lineSpacing) Font {..}
   = (allNum, allVerts, allTCs)
   where
   wordSplit = Text.splitOn " " <$> Text.splitOn "\n" text
@@ -74,7 +74,7 @@ transformTextCommandToVerts (TextCommand text align valign mCutoff mCursor mWrap
             in case mCutoff of
               Just (from, to) | from > realToFrac printLineNum || to < realToFrac printLineNum -> (wrappedLineCursorX + fromIntegral (length wrappedLine), [])
               _ ->
-                let baseY = (realToFrac printLineNum - fromOffset) * realToFrac lineHeight
+                let baseY = (realToFrac printLineNum - fromOffset) * (realToFrac lineHeight + lineSpacing)
                     ((totalX,totalCursorX), printedSet) = (\f -> mapAccumL f (0, 0) wrappedLine) \(currentX, currentLineCursorX) ((g, mGVs), kerning) ->
                       let placeGlyph :: V2 Float -> V3 Float
                           placeGlyph (V2 vx vy) = V3 (vx + currentX) (baseY + (vy + yoffset)) 0 ^* size

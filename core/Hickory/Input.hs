@@ -30,7 +30,7 @@ data PointUp = PointUp
  , location :: V2 Float
  , origLocation :: V2 Float
  , ident :: Int
- } deriving (Show)
+ } deriving (Show, Generic)
 
 -- key is the type used by your platform to represent a key. e.g. GLFW's Key type
 data RawInput = InputTouchesDown [Point]
