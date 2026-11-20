@@ -37,6 +37,7 @@ import qualified Data.Enum.Set as ES
 import Control.Monad.Writer.Strict (Writer)
 import qualified Data.HashMap.Strict as HashMap
 import Data.Word (Word32)
+import DearImGui (sameLine, withGroup)
 
 data ObjectManip = ObjectManip
   { mode       :: Maybe ObjectManipMode
@@ -328,5 +329,6 @@ editorLayer :: FilePath -> HashMap String (Component m a) -> IORef (HashMap Word
 editorLayer sceneFile componentDefs objectsRef selectedObjectIds guiPickedObjectID = do
   objects <- readIORef objectsRef
   let selectedObjects :: HashMap Word32 Object = Map.filterWithKey (\k _ -> k `elem` selectedObjectIds) objects
-  drawMainEditorUI sceneFile selectedObjects objects guiPickedObjectID
-  drawObjectEditorUI componentDefs objectsRef selectedObjectIds
+  withGroup $ drawMainEditorUI sceneFile selectedObjects objects guiPickedObjectID
+  sameLine
+  withGroup $ drawObjectEditorUI componentDefs objectsRef selectedObjectIds

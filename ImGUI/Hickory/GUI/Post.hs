@@ -29,56 +29,54 @@ import Hickory.Editor.Types (GraphicsParams(..))
 
 drawPostUI :: IORef GraphicsParams -> (Renderer, FrameContext) -> IO ()
 drawPostUI graphicsParamsRef (Renderer {..}, FrameContext {..}) = do
-  void $ myWithWindow "Post Processing" do
-    withMenuBarOpen do
-      withMenuOpen "File" do
-        whenM (menuItem "Save Post Parameters") do
-          readIORef graphicsParamsRef >>= writeFile "post.txt" . show
+  withMenuBarOpen do
+    withMenuOpen "File" do
+      whenM (menuItem "Save Post Parameters") do
+        readIORef graphicsParamsRef >>= writeFile "post.txt" . show
 
-    void $ checkbox "False Color" (mkVar #falseColor)
-    void $ checkbox "Apply Lut" (mkVar #applyLut)
-    void $ dragFloat "Exposure" (mkVar #exposure) 0.05 (-10) 10
-    void $ colorEdit3 "ColorShift" (mkVar (#colorShift . v3ImVec3Iso))
-    void $ colorEdit3 "Exclusion" (mkVar (#exclusion . v3ImVec3Iso))
-    void $ dragFloat "Saturation" (mkVar #saturation) 0.05 0 2
-    void $ dragFloat "Film Grain" (mkVar #filmGrain) 0.01 0 1
-    void $ colorEdit3 "Ambient Light" (mkVar (#ambientLight . v3ImVec3Iso))
-    void $ dragFloat "Ambient Strength" (mkVar #ambientStrength) 0.1 0 10
-    void $ dragFloat "Env Map Strength" (mkVar #envMapStrength) 0.1 0 10
-    void $ colorEdit3 "Env Map Shift" (mkVar (#envMapShift . v3ImVec3Iso))
-    void $ dragFloat "Irradiance Strength" (mkVar #irradianceStrength) 0.1 0 10
-    void $ dragFloat "Cloud Shadow Scale" (mkVar #cloudShadowScale) 0.1 0 100
-    void $ dragFloat "Cloud Shadow Density Offset" (mkVar #cloudShadowDensityOffset) 0.1 0 5
-    void $ dragFloat "Cloud Shadow Density Power" (mkVar #cloudShadowDensityPower) 0.1 0 5
-    void $ dragFloat "Cloud Shadow Wind Speed" (mkVar #cloudShadowWindSpeed) 0.1 0 5
-    void $ colorEdit3 "Sun Light" (mkVar (#sunLight . v3ImVec3Iso))
-    void $ dragFloat "Sun Strength" (mkVar #sunStrength) 0.1 0 100
-    void $ dragFloat3 "Sun Direction" (mkVar (#sunDirection . v3TripleIso)) 0.1 (-100) 100
+  void $ checkbox "False Color" (mkVar #falseColor)
+  void $ checkbox "Apply Lut" (mkVar #applyLut)
+  void $ dragFloat "Exposure" (mkVar #exposure) 0.05 (-10) 10
+  void $ colorEdit3 "ColorShift" (mkVar (#colorShift . v3ImVec3Iso))
+  void $ colorEdit3 "Exclusion" (mkVar (#exclusion . v3ImVec3Iso))
+  void $ dragFloat "Saturation" (mkVar #saturation) 0.05 0 2
+  void $ dragFloat "Film Grain" (mkVar #filmGrain) 0.01 0 1
+  void $ colorEdit3 "Ambient Light" (mkVar (#ambientLight . v3ImVec3Iso))
+  void $ dragFloat "Ambient Strength" (mkVar #ambientStrength) 0.1 0 10
+  void $ dragFloat "Env Map Strength" (mkVar #envMapStrength) 0.1 0 10
+  void $ colorEdit3 "Env Map Shift" (mkVar (#envMapShift . v3ImVec3Iso))
+  void $ dragFloat "Irradiance Strength" (mkVar #irradianceStrength) 0.1 0 10
+  void $ dragFloat "Cloud Shadow Scale" (mkVar #cloudShadowScale) 0.1 0 100
+  void $ dragFloat "Cloud Shadow Density Offset" (mkVar #cloudShadowDensityOffset) 0.1 0 5
+  void $ dragFloat "Cloud Shadow Density Power" (mkVar #cloudShadowDensityPower) 0.1 0 5
+  void $ dragFloat "Cloud Shadow Wind Speed" (mkVar #cloudShadowWindSpeed) 0.1 0 5
+  void $ colorEdit3 "Sun Light" (mkVar (#sunLight . v3ImVec3Iso))
+  void $ dragFloat "Sun Strength" (mkVar #sunStrength) 0.1 0 100
+  void $ dragFloat3 "Sun Direction" (mkVar (#sunDirection . v3TripleIso)) 0.1 (-100) 100
 
-    whenM (collapsingHeader "SSAO Config" (Just True)) do
-      void $ dragInt "Kernel Size" (mkVar #ssaoKernelSize) 1 0 64
-      void $ dragFloat "Kernel Radius" (mkVar #ssaoKernelRadius) 0.01 0 5
+  whenM (collapsingHeader "SSAO Config" (Just True)) do
+    void $ dragInt "Kernel Size" (mkVar #ssaoKernelSize) 1 0 64
+    void $ dragFloat "Kernel Radius" (mkVar #ssaoKernelRadius) 0.01 0 5
 
-    void $ dragFloat "Shadow Bias Slope" (mkVar #shadowBiasSlope) 0.001 0 1
+  void $ dragFloat "Shadow Bias Slope" (mkVar #shadowBiasSlope) 0.001 0 1
 
-    whenM (collapsingHeader "Shadowmap Cascades" (Just True)) do
-      let RenderTargets {..} = renderTargets
-          Extent2D w h = shadowRenderConfig.extent
-          desSetHandle = snd $ objectTypeAndHandle (view #descriptorSet (resourceForFrame swapchainImageIndex shadowMapDescriptorSet))
-          imagePtr = wordPtrToPtr (WordPtr $ fromIntegral desSetHandle)
-      with (ImVec2 (realToFrac w / 4) (realToFrac h / 4)) \sizeptr ->
-        with (ImVec2 0 0) \uv0 ->
-        with (ImVec2 1 1) \uv1 ->
-        with (ImVec4 1 1 1 1) \tintCol ->
-        with (ImVec4 0 0 0 0) \borderCol ->
-          image (castPtr imagePtr) sizeptr uv0 uv1
+  whenM (collapsingHeader "Shadowmap Cascades" (Just True)) do
+    let RenderTargets {..} = renderTargets
+        Extent2D w h = shadowRenderConfig.extent
+        desSetHandle = snd $ objectTypeAndHandle (view #descriptorSet (resourceForFrame swapchainImageIndex shadowMapDescriptorSet))
+        imagePtr = wordPtrToPtr (WordPtr $ fromIntegral desSetHandle)
+    with (ImVec2 (realToFrac w / 4) (realToFrac h / 4)) \sizeptr ->
+      with (ImVec2 0 0) \uv0 ->
+      with (ImVec2 1 1) \uv1 ->
+      with (ImVec4 1 1 1 1) \tintCol ->
+      with (ImVec4 0 0 0 0) \borderCol ->
+        image (castPtr imagePtr) sizeptr uv0 uv1
 
-    whenM (collapsingHeader "Features" (Just True)) do
-      void $ checkbox "Diffuse" (mkVar (#features . #diffuse))
-      void $ checkbox "Specular" (mkVar (#features . #specular))
-      void $ checkbox "SSAO" (mkVar (#features . #ssao))
-      void $ checkbox "Shadows" (mkVar (#features . #shadows))
-    pure Nothing
+  whenM (collapsingHeader "Features" (Just True)) do
+    void $ checkbox "Diffuse" (mkVar (#features . #diffuse))
+    void $ checkbox "Specular" (mkVar (#features . #specular))
+    void $ checkbox "SSAO" (mkVar (#features . #ssao))
+    void $ checkbox "Shadows" (mkVar (#features . #shadows))
   where
   mkVar :: Lens' GraphicsParams a -> StateVar a
   mkVar l = makeStateVar (view l <$> readIORef graphicsParamsRef) (\a -> modifyIORef' graphicsParamsRef $ set l a)
