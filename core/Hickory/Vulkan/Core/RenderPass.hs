@@ -103,14 +103,14 @@ createFramebuffer dev renderPass swapchainExtent imageViews =
         }
   in withFramebuffer dev framebufferCreateInfo Nothing mkAcquire
 
-useRenderConfig :: (MonadIO io) => RenderConfig -> Vulkan.CommandBuffer -> V.Vector ClearValue -> Word32 -> FramedResource Framebuffer -> io r -> io r
-useRenderConfig RenderConfig {..} commandBuffer clearValues swapchainImageIndex frameBuffers f = do
+useRenderConfig :: (MonadIO io) => RenderConfig -> Vulkan.CommandBuffer -> V.Vector ClearValue -> Int -> FramedResource Framebuffer -> io r -> io r
+useRenderConfig RenderConfig {..} commandBuffer clearValues frameNumber frameBuffers f = do
   let
       renderPassBeginInfo = zero
         { renderPass  = case renderPassInfo of
           Left renderPass -> renderPass
           Right _ -> error "Trying to use dynamic rendering render config in a render pass"
-        , framebuffer = resourceForFrame swapchainImageIndex frameBuffers
+        , framebuffer = resourceForFrame frameNumber frameBuffers
         , renderArea  = Rect2D { offset = zero , extent = extent }
         , clearValues = clearValues
         }

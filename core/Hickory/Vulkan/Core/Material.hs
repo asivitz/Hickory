@@ -78,7 +78,7 @@ withMaterial
           , offset = 0
           , stageFlags = SHADER_STAGE_VERTEX_BIT .|. SHADER_STAGE_FRAGMENT_BIT
           }]
-      , setLayouts = V.fromList $ (view #descriptorSetLayout . resourceForFrame (0 :: Word32)
+      , setLayouts = V.fromList $ (view #descriptorSetLayout . resourceForFrame 0
                                <$> descriptorSets) Prelude.++ maybe [] pure perDrawDescriptorSetLayout
       }
 
@@ -102,7 +102,7 @@ cmdBindMaterial FrameContext {..} Material {..} = do
   cmdBindPipeline commandBuffer PIPELINE_BIND_POINT_GRAPHICS pipeline
   cmdBindDescriptorSets commandBuffer PIPELINE_BIND_POINT_GRAPHICS pipelineLayout 0 sets []
   where
-  sets = V.fromList $ fmap (view #descriptorSet . resourceForFrame swapchainImageIndex) descriptorSets
+  sets = V.fromList $ fmap (view #descriptorSet . resourceForFrame frameNumber) descriptorSets
 
 {- GRAPHICS PIPELINE -}
 

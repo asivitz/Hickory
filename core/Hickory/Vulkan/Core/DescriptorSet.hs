@@ -209,7 +209,7 @@ data BufferDescriptorSet a = BufferDescriptorSet
 
 
 descriptorSetBinding :: FramedResource PointedDescriptorSet -> DescriptorSetBinding
-descriptorSetBinding bds = ( descriptorSetLayout (resourceForFrame (0 :: Word32) bds)
+descriptorSetBinding bds = ( descriptorSetLayout (resourceForFrame 0 bds)
                            , fmap (view #descriptorSet) bds
                            )
 

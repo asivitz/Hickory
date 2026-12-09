@@ -75,7 +75,7 @@ buildFrameFunction vulkanResources@VulkanResources {..} queryFbSize acqUserRes =
     waitForIdleDevice = deviceWaitIdle (device deviceContext)
     runASingleFrame exeFrame = do
       frameNumber <- atomicModifyIORef frameCounter (\a -> (a+1,a+1))
-      let frame = resourceForFrame (fromIntegral frameNumber) frames
+      let frame = resourceForFrame frameNumber frames
       (mRes, releaseRes) <- liftIO $ readIORef dynamicResources
       case mRes of
         Just (swapchain, userResources) -> do

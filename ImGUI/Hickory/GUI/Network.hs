@@ -21,8 +21,8 @@ import Hickory.GUI.GUI (drawObjectEditorUI, drawMainEditorUI)
 import Hickory.Editor.View (editorWorldView, editorOverlayView)
 import Hickory.Vulkan.Renderer.Types (Renderer(..), CommandMonad, RenderSettings (..), OverlayGlobals (..), WorldSettings (..), worldSettingsDefaults, Scene, DrawCommand, Command, SSAOSettings (..), PostConstants (..))
 import qualified Data.Vector.Storable as SV
-import qualified Hickory.Vulkan.Types as H
-import qualified Hickory.Vulkan.Mesh as H
+import qualified Hickory.Vulkan.Core.Types as H
+import qualified Hickory.Vulkan.Core.Mesh as H
 import Hickory.Resources (ResourcesStore (..), loadResource', ResourcesMonad, runResources, getResourcesStoreResources, Resources)
 import Safe (maximumMay, headMay)
 import Hickory.Editor.Types (GraphicsParams (..))

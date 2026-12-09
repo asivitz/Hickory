@@ -506,7 +506,7 @@ filterStages f stages = Stages {..}
 
 renderToRenderer :: (MonadIO m) => FrameContext -> Renderer -> RenderSettings -> Command () -> Command () -> m Stats
 renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..} litF overlayF = do
-  useDynamicMesh (resourceForFrame swapchainImageIndex dynamicMesh) do
+  useDynamicMesh (resourceForFrame frameNumber dynamicMesh) do
     let WorldSettings {..} = worldSettings
         RenderTargets {..} = renderTargets
         Extent2D w h = extent
@@ -559,16 +559,16 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
           in  lightProj !*! lightView
         shadowPassGlobals = ShadowGlobals lightViewProjs splitDepths shadowBiasSlope
 
-    withResourceForFrame swapchainImageIndex globalBuffer \buf ->
+    withResourceForFrame frameNumber globalBuffer \buf ->
       uploadBufferDescriptor buf $ Globals frameNumber
 
-    withResourceForFrame swapchainImageIndex globalWorldBuffer \buf ->
+    withResourceForFrame frameNumber globalWorldBuffer \buf ->
       uploadBufferDescriptor buf worldGlobals
 
-    withResourceForFrame swapchainImageIndex globalShadowPassBuffer $
+    withResourceForFrame frameNumber globalShadowPassBuffer $
       flip uploadBufferDescriptor shadowPassGlobals
 
-    withResourceForFrame swapchainImageIndex globalOverlayBuffer $
+    withResourceForFrame frameNumber globalOverlayBuffer $
       flip uploadBufferDescriptor overlayGlobals
 
     let bucketOn on = HashMap.elems . HashMap.fromListWith (++) . map (on &&& pure)
@@ -607,7 +607,7 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
                 DirectConfig material -> (material.descriptor, material.uniformSize)
                 DecalConfig material -> (material.descriptor, material.uniformSize)
           in do
-            let MaterialDescriptorSet { uniformBuffer, idBuffer } = resourceForFrame swapchainImageIndex materialDS
+            let MaterialDescriptorSet { uniformBuffer, idBuffer } = resourceForFrame frameNumber materialDS
             liftIO $ withMappedMemory uniformBuffer.allocator uniformBuffer.allocation bracket \uniformbufptr ->
                      withMappedMemory idBuffer.allocator idBuffer.allocation bracket \idbufptr -> do
                 snd <$> (\f -> mapAccumM f 0 group) \startIdx (ordering, (isOverlay, dc@DrawCommand {pokeData, instances})) -> do
@@ -748,7 +748,7 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
 
     -- Off y' go to the GPU
     for_ totalBatchIds \(DrawConfig {..}, ids) -> do
-      let MaterialDescriptorSet { instancesBuffer } = resourceForFrame swapchainImageIndex materialDescriptor
+      let MaterialDescriptorSet { instancesBuffer } = resourceForFrame frameNumber materialDescriptor
           DataBuffer {..} = instancesBuffer
       liftIO $ withMappedMemory allocator allocation bracket \bufptr -> do
         pokeArray (castPtr bufptr) ids
@@ -765,12 +765,12 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
 
     -- Stage 1 Shadows
     flip VS.imapM_ stages.cascades \(fromIntegral . getFinite -> i) bs ->
-      useRenderConfig shadowRenderConfig commandBuffer [ DepthStencil (ClearDepthStencilValue 1 0) ] swapchainImageIndex (fst . (`VS.unsafeIndex` fromIntegral i) . fst <$> cascadedShadowMap) do
+      useRenderConfig shadowRenderConfig commandBuffer [ DepthStencil (ClearDepthStencilValue 1 0) ] frameNumber (fst . (`VS.unsafeIndex` fromIntegral i) . fst <$> cascadedShadowMap) do
         logger $ printf "\n\nProcessing shadow cascade %d" (i :: Word32)
         processDrawCommands frameContext logger (concatMap sortOpaque bs)
 
     -- Stage 2 Current Selection
-    useRenderConfig currentSelectionRenderConfig commandBuffer [ DepthStencil (ClearDepthStencilValue 1 0), Color (Uint32 0 0 0 0) ] swapchainImageIndex (fst <$> currentSelectionRenderFrame) do
+    useRenderConfig currentSelectionRenderConfig commandBuffer [ DepthStencil (ClearDepthStencilValue 1 0), Color (Uint32 0 0 0 0) ] frameNumber (fst <$> currentSelectionRenderFrame) do
       logger "\n\nProcessing current selection"
       processDrawCommands frameContext logger (concatMap sortOpaque stages.showSel)
 
@@ -782,24 +782,24 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
       , Color (Float32 0 0 0 0)
       , Color (Uint32 0 0 0 0)
       , DepthStencil (ClearDepthStencilValue 1 0)
-      ] swapchainImageIndex gbufferRenderFrame do
+      ] frameNumber gbufferRenderFrame do
       logger "\n\nProcessing gbuffer"
       processDrawCommands frameContext logger (concatMap sortOpaque stages.gbuf)
 
     -- Stage 4 Decals
-    useRenderConfig decalRenderConfig commandBuffer [] swapchainImageIndex decalRenderFrame do
+    useRenderConfig decalRenderConfig commandBuffer [] frameNumber decalRenderFrame do
       logger "\n\nProcessing decals"
       processDrawCommands frameContext logger (concatMap sortBlended stages.decals)
 
     -- Stage 5 SSAO
-    useRenderConfig ssaoRenderConfig commandBuffer [Color (Float32 0 0 0 0)] swapchainImageIndex (fst <$> ssaoRenderFrame) do
+    useRenderConfig ssaoRenderConfig commandBuffer [Color (Float32 0 0 0 0)] frameNumber (fst <$> ssaoRenderFrame) do
       cmdBindMaterial frameContext ssaoMaterial
       liftIO do
         cmdPushMaterialConstants commandBuffer ssaoMaterial ssaoSettings
         cmdDraw commandBuffer 3 1 0 0
 
     -- Stage 6 Lighting
-    useRenderConfig lightingRenderConfig commandBuffer [Color (Float32 0 0 0 1)] swapchainImageIndex (fst <$> lightingRenderFrame) do
+    useRenderConfig lightingRenderConfig commandBuffer [Color (Float32 0 0 0 1)] frameNumber (fst <$> lightingRenderFrame) do
       -- Sun is a full screen light
       cmdBindMaterial frameContext sunMaterial
       liftIO do
@@ -809,7 +809,7 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
 
     imageBarrier commandBuffer IMAGE_LAYOUT_UNDEFINED PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT ACCESS_COLOR_ATTACHMENT_WRITE_BIT
                                IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT ACCESS_COLOR_ATTACHMENT_WRITE_BIT
-                               IMAGE_ASPECT_COLOR_BIT 1 1 (resourceForFrame swapchainImageIndex postImage).image
+                               IMAGE_ASPECT_COLOR_BIT 1 1 (resourceForFrame frameNumber postImage).image
 
     -- Stage 7 Post
     cmdUseRendering commandBuffer (zero
@@ -817,7 +817,7 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
       , renderArea = Rect2D zero extent
       , colorAttachments =
         [ zero
-          { imageView = (resourceForFrame swapchainImageIndex postImage).imageView
+          { imageView = (resourceForFrame frameNumber postImage).imageView
           , imageLayout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL
           , loadOp = ATTACHMENT_LOAD_OP_DONT_CARE
           , storeOp = ATTACHMENT_STORE_OP_STORE
@@ -830,7 +830,7 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
       liftIO $ cmdPushMaterialConstants commandBuffer postProcessMaterial postSettings
       liftIO $ cmdDraw commandBuffer 3 1 0 0
 
-    let currentDepthViewableImage = resourceForFrame swapchainImageIndex depthViewableImage
+    let currentDepthViewableImage = resourceForFrame frameNumber depthViewableImage
     -- We use depth as a texture for lighting, but need it for z-testing in forward rendering
     imageBarrier commandBuffer IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL PIPELINE_STAGE_FRAGMENT_SHADER_BIT ACCESS_SHADER_READ_BIT
                                IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL (PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT .|. PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT)
@@ -841,7 +841,7 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
                                      IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT
                                        (ACCESS_COLOR_ATTACHMENT_READ_BIT .|. ACCESS_COLOR_ATTACHMENT_WRITE_BIT)
                                      IMAGE_ASPECT_COLOR_BIT 1 1 image
-    imageReuseBarrier (resourceForFrame swapchainImageIndex postImage).image
+    imageReuseBarrier (resourceForFrame frameNumber postImage).image
 
     -- Stage 8 Forward (aka 'Direct')
     cmdUseRendering commandBuffer (zero
@@ -849,7 +849,7 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
       , renderArea = Rect2D zero extent
       , colorAttachments =
         [ zero
-          { imageView = (resourceForFrame swapchainImageIndex postImage).imageView
+          { imageView = (resourceForFrame frameNumber postImage).imageView
           , imageLayout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL
           , loadOp = ATTACHMENT_LOAD_OP_LOAD
           , storeOp = ATTACHMENT_STORE_OP_STORE
@@ -871,11 +871,11 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
 
     imageBarrier commandBuffer IMAGE_LAYOUT_UNDEFINED PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT ACCESS_COLOR_ATTACHMENT_WRITE_BIT
                                IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT ACCESS_COLOR_ATTACHMENT_WRITE_BIT
-                               IMAGE_ASPECT_COLOR_BIT 1 1 (resourceForFrame swapchainImageIndex blurImage).image
+                               IMAGE_ASPECT_COLOR_BIT 1 1 (resourceForFrame frameNumber blurImage).image
 
     imageBarrier commandBuffer IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT ACCESS_COLOR_ATTACHMENT_WRITE_BIT
                                IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL PIPELINE_STAGE_FRAGMENT_SHADER_BIT ACCESS_SHADER_READ_BIT
-                               IMAGE_ASPECT_COLOR_BIT 1 1 (resourceForFrame swapchainImageIndex postImage).image
+                               IMAGE_ASPECT_COLOR_BIT 1 1 (resourceForFrame frameNumber postImage).image
 
     -- Blur (for depth of field)
     for_ camera.depthOfField \_ -> cmdUseRendering commandBuffer (zero
@@ -883,7 +883,7 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
       , renderArea = Rect2D zero blurExtent
       , colorAttachments =
         [ zero
-          { imageView = (resourceForFrame swapchainImageIndex blurImage).imageView
+          { imageView = (resourceForFrame frameNumber blurImage).imageView
           , imageLayout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL
           , loadOp = ATTACHMENT_LOAD_OP_DONT_CARE
           , storeOp = ATTACHMENT_STORE_OP_STORE
@@ -893,13 +893,13 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
       }) do
         cmdBindPipeline commandBuffer PIPELINE_BIND_POINT_GRAPHICS blurMaterial.pipeline
         cmdBindDescriptorSets commandBuffer PIPELINE_BIND_POINT_GRAPHICS blurMaterial.pipelineLayout 0
-          [(resourceForFrame swapchainImageIndex blurDescriptorSet).descriptorSet] []
+          [(resourceForFrame frameNumber blurDescriptorSet).descriptorSet] []
         cmdPushMaterialConstants commandBuffer blurMaterial (BlurConstants 1 2)
         cmdDraw commandBuffer 3 1 0 0
 
     imageBarrier commandBuffer IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT ACCESS_COLOR_ATTACHMENT_WRITE_BIT
                                IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL PIPELINE_STAGE_FRAGMENT_SHADER_BIT ACCESS_SHADER_READ_BIT
-                               IMAGE_ASPECT_COLOR_BIT 1 1 (resourceForFrame swapchainImageIndex blurImage).image
+                               IMAGE_ASPECT_COLOR_BIT 1 1 (resourceForFrame frameNumber blurImage).image
 
     imageBarrier commandBuffer IMAGE_LAYOUT_UNDEFINED PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT ACCESS_COLOR_ATTACHMENT_WRITE_BIT
                                IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT ACCESS_COLOR_ATTACHMENT_WRITE_BIT
@@ -924,8 +924,8 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
       }) do
         cmdBindPipeline commandBuffer PIPELINE_BIND_POINT_GRAPHICS depthOfFieldMaterial.pipeline
         cmdBindDescriptorSets commandBuffer PIPELINE_BIND_POINT_GRAPHICS depthOfFieldMaterial.pipelineLayout 0
-          [ (resourceForFrame swapchainImageIndex globalDescriptorSet).descriptorSet
-          , (resourceForFrame swapchainImageIndex depthOfFieldDescriptorSet).descriptorSet
+          [ (resourceForFrame frameNumber globalDescriptorSet).descriptorSet
+          , (resourceForFrame frameNumber depthOfFieldDescriptorSet).descriptorSet
           ] []
         cmdPushMaterialConstants commandBuffer depthOfFieldMaterial (fromMaybe (DepthOfFieldConstants 0 0 0) camera.depthOfField)
         cmdDraw commandBuffer 3 1 0 0
@@ -960,7 +960,7 @@ renderToRenderer frameContext@FrameContext {..} Renderer {..} RenderSettings {..
     imageReuseBarrier colorImage.image
 
     -- Make object picking texture available for reading
-    liftIO $ copyDescriptorImageToBuffer commandBuffer (resourceForFrame swapchainImageIndex objectPickingImageBuffer)
+    liftIO $ copyDescriptorImageToBuffer commandBuffer (resourceForFrame frameNumber objectPickingImageBuffer)
 
     msgs <- liftIO $ unlines . reverse <$> readIORef logRef
     pure Stats
@@ -993,7 +993,7 @@ bindMaterialIfNeeded fc material = do
 
 uploadUniformsBuffer :: (MonadIO m, Storable a) => FrameContext -> BufferedUniformMaterial pushConst a -> [a] -> m ()
 uploadUniformsBuffer FrameContext {..} BufferedUniformMaterial {..} uniforms = do
-  let BufferDescriptorSet { dataBuffer } = resourceForFrame swapchainImageIndex descriptor
+  let BufferDescriptorSet { dataBuffer } = resourceForFrame frameNumber descriptor
 
   uploadBufferDescriptorArray dataBuffer uniforms
 
@@ -1029,7 +1029,7 @@ drawText materialConfig (font, fontTex, sdfPixelRange) mat color outlineColor ou
     }
 
 pickObjectID :: FrameContext -> Renderer -> (Float,Float) -> IO Word32
-pickObjectID FrameContext {..} Renderer{..} = fmap fromIntegral . readPixel (resourceForFrame (swapchainImageIndex - 1) objectPickingImageBuffer)
+pickObjectID FrameContext {..} Renderer{..} = fmap fromIntegral . readPixel (resourceForFrame (frameNumber - 1) objectPickingImageBuffer)
 
 processDrawCommands
   :: (MonadIO m, DynamicMeshMonad m)

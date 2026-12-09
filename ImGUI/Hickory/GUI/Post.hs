@@ -20,8 +20,8 @@ import Hickory.Vulkan.Renderer.Types (Renderer(..), RenderTargets(..), Features 
 import Vulkan (Extent2D (..), objectTypeAndHandle)
 import Foreign (with, castPtr, wordPtrToPtr, WordPtr(..))
 import Control.Lens (view, set, Lens')
-import Hickory.Vulkan.Types (FrameContext(..), RenderConfig(..))
-import Hickory.Vulkan.Framing (resourceForFrame)
+import Hickory.Vulkan.Core.Types (FrameContext(..), RenderConfig(..))
+import Hickory.Vulkan.Core.Framing (resourceForFrame)
 import Data.Bits
 import Data.StateVar (makeStateVar, StateVar)
 import Hickory.ImGUI.Helpers (v3ImVec3Iso)
@@ -63,7 +63,7 @@ drawPostUI graphicsParamsRef (Renderer {..}, FrameContext {..}) = do
   whenM (collapsingHeader "Shadowmap Cascades" (Just True)) do
     let RenderTargets {..} = renderTargets
         Extent2D w h = shadowRenderConfig.extent
-        desSetHandle = snd $ objectTypeAndHandle (view #descriptorSet (resourceForFrame swapchainImageIndex shadowMapDescriptorSet))
+        desSetHandle = snd $ objectTypeAndHandle (view #descriptorSet (resourceForFrame frameNumber shadowMapDescriptorSet))
         imagePtr = wordPtrToPtr (WordPtr $ fromIntegral desSetHandle)
     with (ImVec2 (realToFrac w / 4) (realToFrac h / 4)) \sizeptr ->
       with (ImVec2 0 0) \uv0 ->

@@ -6,11 +6,11 @@
 
 module Hickory.ImGUI.ImGUI where
 
-import Hickory.Vulkan.Vulkan
+import Hickory.Vulkan.Core.Vulkan
 import Vulkan
   ( Instance
   , RenderPassBeginInfo(..)
-  , pattern NULL_HANDLE, Result (..), SampleCountFlagBits (..), DescriptorType (..)
+  , pattern NULL_HANDLE, Result (..), SampleCountFlagBits (..), DescriptorType (..), pattern DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT
   , DescriptorPoolCreateInfo(..), withDescriptorPool, DescriptorPoolSize (..), AttachmentDescription, SubpassDescription, SubpassDependency
   , AttachmentDescription(..), SubpassDescription(..), SubpassDependency(..), AttachmentReference(..)
   , RenderPassCreateInfo(..), AttachmentLoadOp (..), AttachmentStoreOp (..), ImageLayout (..), PipelineBindPoint (..), Format, pattern SUBPASS_EXTERNAL, PipelineStageFlagBits (..), AccessFlagBits (..), withRenderPass, SurfaceFormatKHR(SurfaceFormatKHR), RenderPass, Rect2D (..), ClearValue (..), ClearColorValue (..), cmdUseRenderPass, SubpassContents (SUBPASS_CONTENTS_INLINE), Framebuffer
@@ -25,9 +25,9 @@ import Vulkan.Exception (VulkanException(..))
 import Vulkan.Zero (Zero(..))
 import Control.Monad (void)
 import Data.Traversable (for)
-import Hickory.Vulkan.RenderPass (createFramebuffer)
+import Hickory.Vulkan.Core.RenderPass (createFramebuffer)
 import qualified Data.Vector as V
-import Hickory.Vulkan.Types (FrameContext(..), VulkanResources (..), Swapchain (..), DeviceContext (..), ViewableImage (..))
+import Hickory.Vulkan.Core.Types (FrameContext(..), VulkanResources (..), Swapchain (..), DeviceContext (..), ViewableImage (..))
 import Hickory.Vulkan.Renderer.Stats (Stats(..))
 
 import DearImGui (text)
@@ -51,7 +51,7 @@ renderDearImGui ImGuiResources {..} FrameContext {..} newPlatformFrame f = do
   let
     renderPassBeginInfo = zero
         { renderPass  = renderPass
-        , framebuffer = frameBuffers V.! fromIntegral swapchainImageIndex
+        , framebuffer = frameBuffers V.! fromIntegral (fromIntegral swapchainImageIndex `mod` V.length frameBuffers)
         , renderArea  = Rect2D { offset = zero , extent = extent }
         , clearValues = []
         }
@@ -68,6 +68,7 @@ initDearImGui platformInit platformShutdown vulkanResources@VulkanResources {..}
 
   descriptorPool <- withDescriptorPool device zero
     { maxSets   = 1000
+    , flags = DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT
     , poolSizes =
       [ DescriptorPoolSize Vulkan.DESCRIPTOR_TYPE_SAMPLER 1000
       , DescriptorPoolSize Vulkan.DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER 1000

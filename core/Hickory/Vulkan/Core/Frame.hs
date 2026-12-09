@@ -95,15 +95,16 @@ drawFrame frameNumber Frame {..} VulkanResources {..} swapchain f = do
       DeviceContext {..} = deviceContext
 
   _ <- waitForFences device [ inFlightFence ] True maxBound
+  resetFences device [ inFlightFence ]
 
   (res, imageIndex) <- acquireNextImageKHR device swapchainHandle maxBound imageAvailableSemaphore zero
+
   case res of
     res' | res' == ERROR_OUT_OF_DATE_KHR
          || res' == SUBOPTIMAL_KHR
       -> pure False
     res' -> do
       let (image, renderFinishedSemaphore) = images V.! fromIntegral imageIndex
-      resetFences device [ inFlightFence ]
 
       resetCommandBuffer commandBuffer zero
 
