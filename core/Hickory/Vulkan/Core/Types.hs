@@ -2,13 +2,13 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DeriveAnyClass #-}
 
-module Hickory.Vulkan.Types where
+module Hickory.Vulkan.Core.Types where
 
 import Vulkan (RenderPass, Framebuffer, Pipeline, PipelineLayout, DescriptorPool, DescriptorSetLayout, DescriptorSet, Buffer, Sampler, Extent2D, SampleCountFlagBits, CommandPool, Instance, CommandBuffer, Fence, Semaphore, PhysicalDevice, Queue, Device, SurfaceFormatKHR, PresentModeKHR, SwapchainKHR, Image, ImageView, Format (..), PhysicalDeviceProperties, Filter (..), SamplerAddressMode (..), SamplerMipmapMode, PipelineRenderingCreateInfo, DeviceSize)
 import qualified Data.Vector as V
 import Data.UUID (UUID)
 import GHC.Generics (Generic)
-import Hickory.Vulkan.Framing (FramedResource)
+import Hickory.Vulkan.Core.Framing (FramedResource)
 import VulkanMemoryAllocator (Allocation, Allocator)
 import Linear (V3 (..))
 import GHC.Word (Word32)

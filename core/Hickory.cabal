@@ -1,6 +1,6 @@
 cabal-version: 1.12
 
--- This file has been generated from package.yaml by hpack version 0.38.1.
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 
@@ -50,25 +50,26 @@ library
       Hickory.Types
       Hickory.Utils.Projection
       Hickory.Utils.Utils
-      Hickory.Vulkan.Vulkan
-      Hickory.Vulkan.Mesh
-      Hickory.Vulkan.Material
-      Hickory.Vulkan.DescriptorSet
-      Hickory.Vulkan.Textures
-      Hickory.Vulkan.Monad
+      Hickory.Vulkan.Core.Vulkan
+      Hickory.Vulkan.Core.Mesh
+      Hickory.Vulkan.Core.Material
+      Hickory.Vulkan.Core.DescriptorSet
+      Hickory.Vulkan.Core.Textures
+      Hickory.Vulkan.Core.Framing
+      Hickory.Vulkan.Core.Frame
+      Hickory.Vulkan.Core.Instance
+      Hickory.Vulkan.Core.Utils
+      Hickory.Vulkan.Core.RenderPass
+      Hickory.Vulkan.Core.RenderTarget
+      Hickory.Vulkan.Core.Types
       Hickory.Vulkan.Text
-      Hickory.Vulkan.DynamicMesh
-      Hickory.Vulkan.Framing
-      Hickory.Vulkan.Frame
-      Hickory.Vulkan.Instance
-      Hickory.Vulkan.Utils
-      Hickory.Vulkan.RenderPass
       Hickory.Vulkan.StockMesh
       Hickory.Vulkan.StockTexture
       Hickory.Vulkan.PostProcessing
+      Hickory.Vulkan.Monad
       Hickory.Vulkan.HDR
       Hickory.Vulkan.LUT
-      Hickory.Vulkan.RenderTarget
+      Hickory.Vulkan.DynamicMesh
       Hickory.Vulkan.Renderer.ObjectPicking
       Hickory.Vulkan.Renderer.Renderer
       Hickory.Vulkan.Renderer.Types
@@ -85,7 +86,6 @@ library
       Hickory.Vulkan.Renderer.StockMaterials
       Hickory.Vulkan.Renderer.Screenshot
       Hickory.Vulkan.Renderer.Blur
-      Hickory.Vulkan.Types
       Hickory.Editor
       Hickory.Editor.General
       Hickory.Editor.Types

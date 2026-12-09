@@ -2,7 +2,7 @@ module Hickory.Vulkan.Renderer.DrawingPrimitives where
 
 import Linear (M44, V3 (..), V4, _w, _xyz, _m33, (!*), inv44, (^/), V2 (..), (^*), norm, zero, inv33, transpose)
 import Hickory.Vulkan.Renderer.Types
-import Hickory.Vulkan.Types (Mesh(..), Attribute (..))
+import Hickory.Vulkan.Core.Types (Mesh(..), Attribute (..))
 import qualified Data.Vector.Storable as SV
 import Hickory.Resources (getMesh, getTexture, ResourcesMonad)
 import Hickory.Math (v2tov3, v2rotate, mkRotation)

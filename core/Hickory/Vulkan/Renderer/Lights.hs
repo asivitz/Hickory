@@ -4,7 +4,7 @@
 
 module Hickory.Vulkan.Renderer.Lights where
 
-import Hickory.Vulkan.Vulkan (mkAcquire, with2DImageView, debugName)
+import Hickory.Vulkan.Core.Vulkan (mkAcquire, with2DImageView, debugName)
 import Vulkan
   ( Format (..)
   , withRenderPass
@@ -28,18 +28,18 @@ import Vulkan
 import Vulkan.Zero
 import Acquire (Acquire)
 import Data.Generics.Labels ()
-import Hickory.Vulkan.Textures (withIntermediateImage, withImageSampler)
+import Hickory.Vulkan.Core.Textures (withIntermediateImage, withImageSampler)
 import Data.Bits ((.|.))
-import Hickory.Vulkan.Types
-import Hickory.Vulkan.RenderPass (createFramebuffer, renderConfigRenderPass)
+import Hickory.Vulkan.Core.Types
+import Hickory.Vulkan.Core.RenderPass (createFramebuffer, renderConfigRenderPass)
 import Vulkan.Utils.ShaderQQ.GLSL.Glslang (compileShaderQ)
 import Data.String.QM (qm)
-import Hickory.Vulkan.Material (pipelineDefaults, defaultBlend, withMaterial)
+import Hickory.Vulkan.Core.Material (pipelineDefaults, defaultBlend, withMaterial)
 import Hickory.Vulkan.Renderer.ShaderDefinitions
-import Hickory.Vulkan.Framing (FramedResource)
+import Hickory.Vulkan.Core.Framing (FramedResource)
 import Data.Word (Word32)
 import qualified Data.Vector as V
-import Hickory.Vulkan.DescriptorSet (descriptorSetBindings)
+import Hickory.Vulkan.Core.DescriptorSet (descriptorSetBindings)
 
 hdrFormat :: Format
 hdrFormat = FORMAT_R16G16B16A16_SFLOAT

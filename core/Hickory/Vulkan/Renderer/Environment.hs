@@ -5,19 +5,19 @@
 
 module Hickory.Vulkan.Renderer.Environment where
 
-import Hickory.Vulkan.Mesh (withSingleTimeCommands)
-import Hickory.Vulkan.Types (TextureLoadOptions(..), ImageType (..), VulkanResources (..), RenderConfig (..), Material(..), DescriptorSpec (..), PointedDescriptorSet(..), ViewableImage (..), ConversionTo3D (..))
+import Hickory.Vulkan.Core.Mesh (withSingleTimeCommands)
+import Hickory.Vulkan.Core.Types (TextureLoadOptions(..), ImageType (..), VulkanResources (..), RenderConfig (..), Material(..), DescriptorSpec (..), PointedDescriptorSet(..), ViewableImage (..), ConversionTo3D (..))
 import Vulkan (Filter(..), SamplerAddressMode (..), RenderingInfo(..), RenderingAttachmentInfo(..), Rect2D (..), Offset2D (..), Extent2D (..), AttachmentStoreOp (..), AttachmentLoadOp (..), ImageLayout (..), ClearValue (..), ClearColorValue (..), cmdDraw, cmdUseRendering, ImageCreateInfo(..), SharingMode (..), ImageType (..), Extent3D (..), ImageTiling (..), SampleCountFlagBits (..), ImageUsageFlagBits (..), ImageCreateFlagBits (..), Format (..), MemoryPropertyFlagBits (..), ImageAspectFlagBits (..), ImageViewType (..), PipelineRenderingCreateInfo (..), CullModeFlagBits (..), PipelineBindPoint (..), cmdBindPipeline, cmdBindDescriptorSets, SamplerMipmapMode (..), DescriptorSet, Sampler)
 import Vulkan.Zero (zero)
 import Acquire (Acquire (..))
 import VulkanMemoryAllocator (withImage, AllocationCreateInfo(..))
 import Data.Bits ((.|.))
-import Hickory.Vulkan.Vulkan (mkAcquire, with2DImageViewMips)
+import Hickory.Vulkan.Core.Vulkan (mkAcquire, with2DImageViewMips)
 import Data.Traversable (for)
 import Data.Foldable (for_)
-import Hickory.Vulkan.Material (withMaterial, defaultBlend, pipelineDefaults, cmdPushMaterialConstants)
+import Hickory.Vulkan.Core.Material (withMaterial, defaultBlend, pipelineDefaults, cmdPushMaterialConstants)
 import Data.Word (Word32)
-import Hickory.Vulkan.DescriptorSet (withDescriptorSet)
+import Hickory.Vulkan.Core.DescriptorSet (withDescriptorSet)
 import Data.String.QM (qm)
 import Vulkan.Utils.ShaderQQ.GLSL.Glslang (compileShaderQ)
 import Data.ByteString (ByteString)
@@ -25,8 +25,8 @@ import Hickory.Vulkan.Renderer.ShaderDefinitions
 import Linear (V3 (..), (!*!), inv44, M44)
 import Hickory.Math (viewDirection)
 import Hickory.Camera (shotMatrix, Projection (..))
-import Hickory.Vulkan.Framing (unframedResource)
-import Hickory.Vulkan.Textures (transitionImageLayoutMips, withImageSamplerMips, cubeFormat)
+import Hickory.Vulkan.Core.Framing (unframedResource)
+import Hickory.Vulkan.Core.Textures (transitionImageLayoutMips, withImageSamplerMips, cubeFormat)
 import Data.Vector (Vector)
 
 withEnvMapRenderConfig :: Extent2D -> Acquire RenderConfig

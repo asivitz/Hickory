@@ -12,14 +12,14 @@ import Vulkan
   )
 import Acquire (Acquire)
 import Data.Generics.Labels ()
-import Hickory.Vulkan.Types
-import Hickory.Vulkan.Material (PipelineOptions (..), defaultBlend, pipelineDefaults)
+import Hickory.Vulkan.Core.Types
+import Hickory.Vulkan.Core.Material (PipelineOptions (..), defaultBlend, pipelineDefaults)
 import Data.ByteString (ByteString)
 import Vulkan.Utils.ShaderQQ.GLSL.Glslang (compileShaderQ)
 import Data.String.QM (qm)
 import Hickory.Vulkan.Renderer.ShaderDefinitions
 import Hickory.Vulkan.Renderer.GBuffer (depthFormat)
-import Hickory.Vulkan.Framing (FramedResource)
+import Hickory.Vulkan.Core.Framing (FramedResource)
 import Hickory.Vulkan.Monad (BufferedUniformMaterial, withBufferedUniformMaterial)
 import Data.Word (Word32)
 import Hickory.Vulkan.Renderer.Types (StaticConstants)

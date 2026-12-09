@@ -4,7 +4,7 @@
 
 module Hickory.Vulkan.Renderer.Decals where
 
-import Hickory.Vulkan.Vulkan (mkAcquire, debugName)
+import Hickory.Vulkan.Core.Vulkan (mkAcquire, debugName)
 import Vulkan
   ( Format (..)
   , withRenderPass
@@ -25,7 +25,7 @@ import Vulkan
 import Vulkan.Zero
 import Acquire (Acquire)
 import Data.Generics.Labels ()
-import Hickory.Vulkan.Types
+import Hickory.Vulkan.Core.Types
 import Vulkan.Utils.ShaderQQ.GLSL.Glslang (compileShaderQ)
 import Data.String.QM (qm)
 import Hickory.Vulkan.Renderer.ShaderDefinitions

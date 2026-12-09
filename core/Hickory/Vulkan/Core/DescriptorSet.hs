@@ -5,13 +5,13 @@
 {-# HLINT ignore "Avoid lambda" #-}
 {-# LANGUAGE MultiWayIf #-}
 
-module Hickory.Vulkan.DescriptorSet where
+module Hickory.Vulkan.Core.DescriptorSet where
 
 import Vulkan.Zero (zero)
 import Data.Text (Text, pack)
 import Data.Vector (Vector)
 import qualified Data.Vector as V
-import Hickory.Vulkan.Vulkan (with2DImageViewMips, mkAcquire, debugName)
+import Hickory.Vulkan.Core.Vulkan (with2DImageViewMips, mkAcquire, debugName)
 import Vulkan
   ( ShaderStageFlagBits (..)
   , withDescriptorPool
@@ -32,7 +32,7 @@ import Vulkan
   )
 import qualified Vulkan as Writes (WriteDescriptorSet(..))
 import Data.Functor ((<&>))
-import Hickory.Vulkan.Textures (withTextureImage, withImageSamplerMips)
+import Hickory.Vulkan.Core.Textures (withTextureImage, withImageSamplerMips)
 import Data.Traversable (for)
 import Vulkan.CStruct.Extends (SomeStruct(..))
 import Control.Lens (view, _1)
@@ -42,13 +42,13 @@ import VulkanMemoryAllocator (withMappedMemory)
 import Foreign (Storable, copyArray, castPtr, sizeOf, withArrayLen, poke, plusPtr)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Control.Exception (bracket)
-import Hickory.Vulkan.Mesh (withBuffer')
+import Hickory.Vulkan.Core.Mesh (withBuffer')
 import GHC.Generics (Generic)
-import Hickory.Vulkan.Framing (FramedResource, resourceForFrame)
+import Hickory.Vulkan.Core.Framing (FramedResource, resourceForFrame)
 import Data.Generics.Labels ()
 import Acquire (Acquire)
 import Data.UUID.V4 (nextRandom)
-import Hickory.Vulkan.Types (PointedDescriptorSet(..), DescriptorSpec (..), DataBuffer (..), VulkanResources (..), DeviceContext (..), ViewableImage (..), TextureLoadOptions(..), ConversionTo3D (..))
+import Hickory.Vulkan.Core.Types (PointedDescriptorSet(..), DescriptorSpec (..), DataBuffer (..), VulkanResources (..), DeviceContext (..), ViewableImage (..), TextureLoadOptions(..), ConversionTo3D (..))
 import GHC.Word (Word32)
 import Data.Maybe (isJust, fromMaybe)
 import qualified Data.Vector.Storable as SV

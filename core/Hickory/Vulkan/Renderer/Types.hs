@@ -11,19 +11,19 @@
 
 module Hickory.Vulkan.Renderer.Types where
 
-import Hickory.Vulkan.Types (PointedDescriptorSet, RenderConfig, Material, DataBuffer, BufferedMesh, Mesh, FrameContext, DescriptorSpec, ViewableImage)
+import Hickory.Vulkan.Core.Types (PointedDescriptorSet, RenderConfig, Material, DataBuffer, BufferedMesh, Mesh, FrameContext, DescriptorSpec, ViewableImage)
 import Linear (M44, V4, V2, M33, V3 (..), identity, zero)
 import qualified Data.Vector.Storable.Sized as VSS
 import qualified Data.Vector.Sized as VS
 import GHC.Generics (Generic)
 import Foreign.Storable.Generic (GStorable)
 import Hickory.Vulkan.Text (MSDFMatConstants)
-import Hickory.Vulkan.Framing (FramedResource)
+import Hickory.Vulkan.Core.Framing (FramedResource)
 import Hickory.Vulkan.DynamicMesh (DynamicBufferedMesh(..))
 import Data.Functor.Identity (Identity (..))
 import Control.Monad.Writer.Class (MonadWriter)
 import Control.Monad.Writer.Strict (MonadWriter(..), WriterT (..), Writer)
-import Hickory.Vulkan.RenderTarget (ImageBuffer)
+import Hickory.Vulkan.Core.RenderTarget (ImageBuffer)
 import GHC.Word (Word32)
 import Hickory.Camera (Camera(..), Projection (..))
 import Foreign (Ptr)

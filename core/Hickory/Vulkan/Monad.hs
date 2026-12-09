@@ -27,9 +27,9 @@ import Data.Word (Word32, Word64)
 import Foreign (Storable, sizeOf)
 import Hickory.Graphics.DrawText (squareIndices)
 import Hickory.Text.Text (transformTextCommandToVerts)
-import Hickory.Vulkan.DescriptorSet (BufferDescriptorSet(..), withBufferDescriptorSet)
-import Hickory.Vulkan.Framing (FramedResource, frameResource)
-import Hickory.Vulkan.Material (withMaterial, PipelineOptions(..))
+import Hickory.Vulkan.Core.DescriptorSet (BufferDescriptorSet(..), withBufferDescriptorSet)
+import Hickory.Vulkan.Core.Framing (FramedResource, frameResource)
+import Hickory.Vulkan.Core.Material (withMaterial, PipelineOptions(..))
 import Hickory.Vulkan.DynamicMesh (DynamicBufferedMesh(..), uploadDynamicMesh)
 import Vulkan
   ( CommandBuffer, cmdBindVertexBuffers, cmdDraw, cmdBindIndexBuffer, cmdDrawIndexed, IndexType(..), Buffer
@@ -41,7 +41,7 @@ import qualified Data.ByteString as B
 import Acquire (Acquire)
 import Hickory.Text.ParseJson (Font)
 import Hickory.Text.Types (TextCommand)
-import Hickory.Vulkan.Types (Material (..), PointedDescriptorSet, RenderConfig (..), VulkanResources, Attribute (..), FrameContext, Mesh (..))
+import Hickory.Vulkan.Core.Types (Material (..), PointedDescriptorSet, RenderConfig (..), VulkanResources, Attribute (..), FrameContext, Mesh (..))
 import Linear (liftI2, zero)
 import GHC.List (foldl1')
 

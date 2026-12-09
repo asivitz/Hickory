@@ -1,7 +1,7 @@
 {-# LANGUAGE BlockArguments, ScopedTypeVariables, RecordWildCards, PatternSynonyms, DuplicateRecordFields #-}
 {-# LANGUAGE DataKinds, OverloadedLists, OverloadedLabels #-}
 
-module Hickory.Vulkan.Frame where
+module Hickory.Vulkan.Core.Frame where
 
 import Control.Lens (view, (<&>))
 import Vulkan
@@ -31,12 +31,12 @@ import Vulkan.Zero
 import qualified Data.Vector as V
 import Vulkan.CStruct.Extends (SomeStruct(..))
 import Linear (V4(..))
-import Hickory.Vulkan.Vulkan (mkAcquire)
+import Hickory.Vulkan.Core.Vulkan (mkAcquire)
 import Data.Generics.Labels ()
 import Acquire (Acquire)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Control.Exception (SomeException, handle, throw)
-import Hickory.Vulkan.Types (DeviceContext(..), Frame (..), ViewableImage, VulkanResources (..), Swapchain (..), FrameContext (..))
+import Hickory.Vulkan.Core.Types (DeviceContext(..), Frame (..), ViewableImage, VulkanResources (..), Swapchain (..), FrameContext (..))
 
 {- FRAME -}
 

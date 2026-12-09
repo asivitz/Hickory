@@ -2,14 +2,14 @@
 {-# LANGUAGE TypeFamilies, OverloadedLabels #-}
 {-# LANGUAGE MultiWayIf #-}
 
-module Hickory.Vulkan.Textures where
+module Hickory.Vulkan.Core.Textures where
 
 import Vulkan
   ( Extent2D(..)
   , Image, ImageCreateInfo (..), BufferUsageFlagBits (..), MemoryPropertyFlagBits (..), ImageType (..), Extent3D (..), Format (..), ImageTiling (..), SampleCountFlagBits (..), ImageUsageFlagBits (..), SharingMode (..), ImageLayout (..), ImageSubresourceRange (..), ImageMemoryBarrier (..), cmdPipelineBarrier, PipelineStageFlagBits (..), AccessFlagBits (..), pattern QUEUE_FAMILY_IGNORED, ImageAspectFlagBits (..), BufferImageCopy(..), Buffer, ImageSubresourceLayers(..), cmdCopyBufferToImage, SamplerCreateInfo(..), withSampler, Sampler, SamplerMipmapMode (..), CompareOp (..), BorderColor (..), SamplerAddressMode (..), Filter (..), CommandBuffer, ImageBlit (..), getPhysicalDeviceFormatProperties, FormatProperties(..), FormatFeatureFlagBits (..), Offset3D (..), cmdBlitImage
   , PhysicalDeviceProperties(..), PhysicalDeviceLimits(..), ImageCreateFlagBits (..), AccessFlags, PipelineStageFlags, ImageAspectFlags, ImageViewType (..), cmdCopyImageToBuffer
   )
-import Hickory.Vulkan.Vulkan (runAcquire, mkAcquire, with2DImageViewMips)
+import Hickory.Vulkan.Core.Vulkan (runAcquire, mkAcquire, with2DImageViewMips)
 import qualified Codec.Picture as Picture
 import qualified Codec.Picture.Extra as Picture
 import Data.Word (Word32)
@@ -18,13 +18,13 @@ import qualified Data.Vector as V
 import Foreign (sizeOf, Bits ((.|.), zeroBits), copyArray, castPtr, Storable, Ptr, plusPtr, shiftR, alignPtr, ptrToWordPtr, WordPtr (..), wordPtrToPtr, IntPtr (..), ptrToIntPtr)
 import Control.Monad.IO.Class (liftIO, MonadIO)
 import Text.Printf (printf)
-import Hickory.Vulkan.Mesh (withBuffer', withSingleTimeCommands)
+import Hickory.Vulkan.Core.Mesh (withBuffer', withSingleTimeCommands)
 import VulkanMemoryAllocator (withMappedMemory, withImage, AllocationCreateInfo(..) )
 import Control.Exception (bracket)
 import Vulkan.Zero (zero)
 import Vulkan.CStruct.Extends (SomeStruct(..))
 import Acquire (Acquire)
-import Hickory.Vulkan.Types (VulkanResources(..), DeviceContext (..), TextureLoadOptions(..), ImageType (..), ConversionTo3D (..), ViewableImage (..))
+import Hickory.Vulkan.Core.Types (VulkanResources(..), DeviceContext (..), TextureLoadOptions(..), ImageType (..), ConversionTo3D (..), ViewableImage (..))
 import Data.Foldable (for_)
 import Vulkan.Utils.Misc ((.&&.))
 import Control.Monad (unless)

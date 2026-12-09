@@ -4,7 +4,7 @@
 
 module Hickory.Vulkan.Renderer.ShadowPass where
 
-import Hickory.Vulkan.Vulkan (mkAcquire, withDepthImage, with2DImageView, debugName)
+import Hickory.Vulkan.Core.Vulkan (mkAcquire, withDepthImage, with2DImageView, debugName)
 import Vulkan
   ( Format (..)
   , withRenderPass
@@ -27,10 +27,10 @@ import Vulkan
 import Vulkan.Zero
 import Acquire (Acquire)
 import Data.Generics.Labels ()
-import Hickory.Vulkan.Textures (withShadowSampler)
+import Hickory.Vulkan.Core.Textures (withShadowSampler)
 import Data.Bits ((.|.))
-import Hickory.Vulkan.Types
-import Hickory.Vulkan.RenderPass (createFramebuffer, renderConfigRenderPass)
+import Hickory.Vulkan.Core.Types
+import Hickory.Vulkan.Core.RenderPass (createFramebuffer, renderConfigRenderPass)
 import Data.ByteString (ByteString)
 import Hickory.Types (Size(..))
 import Vulkan.Utils.ShaderQQ.GLSL.Glslang (compileShaderQ)

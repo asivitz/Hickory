@@ -4,7 +4,7 @@
 
 module Hickory.Vulkan.Renderer.SSAO where
 
-import Hickory.Vulkan.Vulkan (mkAcquire, with2DImageView, debugName)
+import Hickory.Vulkan.Core.Vulkan (mkAcquire, with2DImageView, debugName)
 import Vulkan
   ( Format (..)
   , withRenderPass
@@ -27,14 +27,14 @@ import Vulkan.Zero
 import Acquire (Acquire)
 import Data.Generics.Labels ()
 import Data.Bits ((.|.))
-import Hickory.Vulkan.Types
+import Hickory.Vulkan.Core.Types
 import Vulkan.Utils.ShaderQQ.GLSL.Glslang (compileShaderQ)
 import Data.String.QM (qm)
-import Hickory.Vulkan.Material (pipelineDefaults, defaultBlend, withMaterial)
+import Hickory.Vulkan.Core.Material (pipelineDefaults, defaultBlend, withMaterial)
 import Hickory.Vulkan.Renderer.ShaderDefinitions
-import Hickory.Vulkan.Framing (FramedResource)
+import Hickory.Vulkan.Core.Framing (FramedResource)
 import Hickory.Vulkan.Renderer.Types (SSAOSettings)
-import Hickory.Vulkan.Textures (withIntermediateImage)
+import Hickory.Vulkan.Core.Textures (withIntermediateImage)
 
 hdrFormat :: Format
 hdrFormat = FORMAT_R16_SFLOAT

@@ -1,10 +1,10 @@
 module Hickory.Vulkan.LUT where
 
 import Codec.Picture
-import Hickory.Vulkan.Types (ViewableImage(..), DescriptorSpec (..), VulkanResources (..), PointedDescriptorSet)
-import Hickory.Vulkan.DescriptorSet (withDescriptorSet)
-import Hickory.Vulkan.Vulkan (with2DImageViewMips)
-import Hickory.Vulkan.Textures (withImageSamplerMips, withImageFromArray)
+import Hickory.Vulkan.Core.Types (ViewableImage(..), DescriptorSpec (..), VulkanResources (..), PointedDescriptorSet)
+import Hickory.Vulkan.Core.DescriptorSet (withDescriptorSet)
+import Hickory.Vulkan.Core.Vulkan (with2DImageViewMips)
+import Hickory.Vulkan.Core.Textures (withImageSamplerMips, withImageFromArray)
 import Vulkan (Filter(..), SamplerAddressMode (..), SamplerMipmapMode (..), ImageViewType (..), Format (..), ImageAspectFlagBits (..), Extent3D (..), ImageType (..))
 import Data.Bits (zeroBits)
 import Acquire (Acquire)

@@ -4,7 +4,7 @@
 
 module Hickory.Vulkan.Renderer.GBuffer where
 
-import Hickory.Vulkan.Vulkan (mkAcquire, withDepthImage, with2DImageView, with2DImageViewMips, debugName)
+import Hickory.Vulkan.Core.Vulkan (mkAcquire, withDepthImage, with2DImageView, with2DImageViewMips, debugName)
 import Vulkan
   ( Format (..)
   , withRenderPass
@@ -28,14 +28,14 @@ import Vulkan
 import Vulkan.Zero
 import Acquire (Acquire)
 import Data.Generics.Labels ()
-import Hickory.Vulkan.Textures (withIntermediateImage, withTextureImage, withImageSamplerMips)
+import Hickory.Vulkan.Core.Textures (withIntermediateImage, withTextureImage, withImageSamplerMips)
 import Data.Bits ((.|.))
-import Hickory.Vulkan.Types
+import Hickory.Vulkan.Core.Types
 import Data.ByteString (ByteString)
 import Vulkan.Utils.ShaderQQ.GLSL.Glslang (compileShaderQ)
 import Data.String.QM (qm)
 import Hickory.Vulkan.Renderer.ShaderDefinitions
-import Hickory.Vulkan.DescriptorSet (withDescriptorSet)
+import Hickory.Vulkan.Core.DescriptorSet (withDescriptorSet)
 
 depthFormat :: Format
 depthFormat = FORMAT_D32_SFLOAT

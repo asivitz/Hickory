@@ -4,11 +4,11 @@ module Hickory.Vulkan.StockMesh where
 
 import Acquire (Acquire)
 import qualified Data.Vector.Storable as SV
-import Hickory.Vulkan.Mesh (withBufferedMesh)
+import Hickory.Vulkan.Core.Mesh (withBufferedMesh)
 import Data.Word (Word32)
 import Linear (V3 (..), V4(..), V2 (..), normalize)
 import Data.Foldable (toList)
-import Hickory.Vulkan.Types (VulkanResources, BufferedMesh, Mesh (..), Attribute (..))
+import Hickory.Vulkan.Core.Types (VulkanResources, BufferedMesh, Mesh (..), Attribute (..))
 
 withSquareMesh :: VulkanResources -> Acquire BufferedMesh
 withSquareMesh vulkanResources = withBufferedMesh vulkanResources (Just "Square") $ Mesh

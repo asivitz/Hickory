@@ -7,10 +7,10 @@
 
 module Hickory.Vulkan.Renderer.Blur where
 
-import Hickory.Vulkan.Types (VulkanResources (..), RenderConfig (..), Material(..), PointedDescriptorSet(..))
+import Hickory.Vulkan.Core.Types (VulkanResources (..), RenderConfig (..), Material(..), PointedDescriptorSet(..))
 import Vulkan (Extent2D (..), SampleCountFlagBits (..), Format (..), PipelineRenderingCreateInfo (..), CullModeFlagBits (..))
 import Acquire (Acquire (..))
-import Hickory.Vulkan.Material (withMaterial, defaultBlend, pipelineDefaults)
+import Hickory.Vulkan.Core.Material (withMaterial, defaultBlend, pipelineDefaults)
 import Data.Word (Word32)
 import Data.String.QM (qm)
 import Vulkan.Utils.ShaderQQ.GLSL.Glslang (compileShaderQ)
@@ -19,7 +19,7 @@ import Hickory.Vulkan.Renderer.ShaderDefinitions
 import Data.Vector (Vector)
 import GHC.Generics (Generic)
 import Foreign.Storable.Generic (GStorable)
-import Hickory.Vulkan.Framing (FramedResource)
+import Hickory.Vulkan.Core.Framing (FramedResource)
 import Hickory.Vulkan.Renderer.FXAAShader (fxaa)
 
 data BlurConstants = BlurConstants

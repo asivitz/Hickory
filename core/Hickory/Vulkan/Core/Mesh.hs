@@ -3,35 +3,34 @@
 {-# LANGUAGE OverloadedRecordDot  #-}
 {-# LANGUAGE DataKinds, PatternSynonyms  #-}
 
-module Hickory.Vulkan.Mesh where
+module Hickory.Vulkan.Core.Mesh where
 
+import Acquire (Acquire)
+import Control.Exception (bracket)
 import Control.Lens ((&))
-import Data.Maybe (mapMaybe, catMaybes)
+import Control.Monad (when)
+import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Binary
-import Data.Vector.Binary ()
-import qualified Data.Vector.Storable as SV
-import qualified Data.Vector as V
+import Data.Foldable (for_)
 import Data.Functor ((<&>))
-import Vulkan (VertexInputBindingDescription (..), VertexInputRate (..), VertexInputAttributeDescription (..), Format (..), BufferCreateInfo(..), MemoryPropertyFlags, DeviceSize, Buffer, SharingMode (..), BufferUsageFlags, MemoryPropertyFlagBits (..), BufferUsageFlagBits (..), CommandBufferAllocateInfo(..), CommandBufferLevel (..), withCommandBuffers, SubmitInfo(..), BufferCopy(..), useCommandBuffer, cmdCopyBuffer, queueSubmit, commandBufferHandle, pattern COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT, CommandBufferBeginInfo(..), queueWaitIdle, CommandBuffer
-  )
+import Data.List (sortOn, find, foldl1', mapAccumL)
+import Data.Maybe (mapMaybe, catMaybes)
+import Data.Text (Text)
+import Data.UUID.V4 (nextRandom)
+import Data.Vector.Binary ()
 import Foreign (sizeOf, (.|.), castPtr, Storable)
-import Hickory.Vulkan.Vulkan (mkAcquire, runAcquire)
+import Foreign.Marshal.Array (copyArray)
+import GHC.Stack (HasCallStack)
+import Hickory.Vulkan.Core.Types (Mesh (..), Attribute (..), VulkanResources (..), DeviceContext (..), BufferedMesh (..), BufferedMeshMember (..))
+import Hickory.Vulkan.Core.Vulkan (mkAcquire, runAcquire)
+import Vulkan (VertexInputBindingDescription (..), VertexInputRate (..), VertexInputAttributeDescription (..), Format (..), BufferCreateInfo(..), MemoryPropertyFlags, DeviceSize, Buffer, SharingMode (..), BufferUsageFlags, MemoryPropertyFlagBits (..), BufferUsageFlagBits (..), CommandBufferAllocateInfo(..), CommandBufferLevel (..), withCommandBuffers, SubmitInfo(..), BufferCopy(..), useCommandBuffer, cmdCopyBuffer, queueSubmit, commandBufferHandle, pattern COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT, CommandBufferBeginInfo(..), queueWaitIdle, CommandBuffer)
+import Vulkan.CStruct.Extends (SomeStruct(..))
 import Vulkan.Zero (zero)
 import VulkanMemoryAllocator (AllocationCreateInfo(requiredFlags), Allocator, Allocation, AllocationInfo, withMappedMemory)
-import qualified VulkanMemoryAllocator as VMA
-import Control.Exception (bracket)
-import Foreign.Marshal.Array (copyArray)
-import Control.Monad.IO.Class (MonadIO, liftIO)
-import Vulkan.CStruct.Extends (SomeStruct(..))
-import Data.List (sortOn, find, foldl1', mapAccumL, foldl')
-import Acquire (Acquire)
-import Hickory.Vulkan.Types (Mesh (..), Attribute (..), VulkanResources (..), DeviceContext (..), BufferedMesh (..), BufferedMeshMember (..))
-import Data.Text (Text)
-import Data.Foldable (for_)
-import Control.Monad (when)
-import GHC.Stack (HasCallStack)
 import qualified Data.HashMap.Strict as HashMap
-import Data.UUID.V4 (nextRandom)
+import qualified Data.Vector as V
+import qualified Data.Vector.Storable as SV
+import qualified VulkanMemoryAllocator as VMA
 
 writeMeshToFile :: HasCallStack => FilePath -> Mesh -> IO ()
 writeMeshToFile = encodeFile

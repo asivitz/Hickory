@@ -3,7 +3,7 @@
 {-# HLINT ignore "Use infix" #-}
 {-# LANGUAGE DataKinds #-}
 
-module Hickory.Vulkan.Instance where
+module Hickory.Vulkan.Core.Instance where
 
 import Vulkan
   ( ApplicationInfo(..)
@@ -15,7 +15,7 @@ import Vulkan
 import Vulkan.Zero
 import qualified Data.Vector as V
 import qualified Data.ByteString as B
-import Hickory.Vulkan.Vulkan (mkAcquire)
+import Hickory.Vulkan.Core.Vulkan (mkAcquire)
 import Acquire (Acquire)
 import Control.Monad.IO.Class (liftIO)
 import qualified Data.List as DL

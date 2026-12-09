@@ -32,7 +32,7 @@ import Type.Reflection (TypeRep, typeRep, eqTypeRep, type (:~~:) (..))
 import qualified Data.HashMap.Strict as Map
 import Data.Kind (Type)
 import Data.Hashable (Hashable)
-import Hickory.Vulkan.Types (VulkanResources)
+import Hickory.Vulkan.Core.Types (VulkanResources)
 import Data.Proxy (Proxy (..))
 import GHC.Word (Word32)
 import Hickory.Vulkan.Renderer.Types (Features (..))

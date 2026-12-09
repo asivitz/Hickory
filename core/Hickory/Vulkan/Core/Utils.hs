@@ -1,8 +1,8 @@
 {-# LANGUAGE PatternSynonyms, OverloadedLists, CPP, OverloadedRecordDot #-}
 
-module Hickory.Vulkan.Utils where
+module Hickory.Vulkan.Core.Utils where
 
-import Hickory.Vulkan.Vulkan
+import Hickory.Vulkan.Core.Vulkan
 import Control.Monad
 import Vulkan
   ( Instance
@@ -11,15 +11,15 @@ import Vulkan
   , deviceWaitIdle, pattern KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME, CommandPoolCreateInfo(..), withCommandPool, CommandPoolCreateFlagBits (..), waitForFences
   )
 import Hickory.Types (Size (..))
-import Hickory.Vulkan.Framing (resourceForFrame, frameResource)
-import Hickory.Vulkan.Frame (drawFrame, withFrame)
+import Hickory.Vulkan.Core.Framing (resourceForFrame, frameResource)
+import Hickory.Vulkan.Core.Frame (drawFrame, withFrame)
 import Data.ByteString (ByteString)
 import Data.IORef (newIORef, atomicModifyIORef, readIORef, IORef, writeIORef)
 import Acquire (Acquire (..))
 import Control.Monad.IO.Class (liftIO)
-import Hickory.Vulkan.Instance (withStandardInstance, validationLayers)
+import Hickory.Vulkan.Core.Instance (withStandardInstance, validationLayers)
 import Vulkan.Zero (zero)
-import Hickory.Vulkan.Types (DeviceContext(..), VulkanResources (..), Swapchain, FrameContext, Frame(..))
+import Hickory.Vulkan.Core.Types (DeviceContext(..), VulkanResources (..), Swapchain, FrameContext, Frame(..))
 import Control.Concurrent (threadDelay)
 import System.Info (os)
 import Data.Foldable (for_)

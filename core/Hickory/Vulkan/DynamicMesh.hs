@@ -4,14 +4,14 @@ module Hickory.Vulkan.DynamicMesh where
 import VulkanMemoryAllocator (Allocation, withMappedMemory, Allocator)
 import Vulkan (Buffer, BufferUsageFlagBits (..), MemoryPropertyFlagBits (..))
 import Data.Word (Word32)
-import Hickory.Vulkan.Mesh (withBuffer', attrStride, pack)
+import Hickory.Vulkan.Core.Mesh (withBuffer', attrStride, pack)
 import Foreign ((.|.), sizeOf, copyArray, castPtr)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import qualified Data.Vector.Storable as SV
 import Control.Exception (bracket)
 import Data.Maybe (mapMaybe)
 import Acquire (Acquire)
-import Hickory.Vulkan.Types (VulkanResources(..), Mesh, indices)
+import Hickory.Vulkan.Core.Types (VulkanResources(..), Mesh, indices)
 
 data DynamicBufferedMesh = DynamicBufferedMesh
   { vertexBufferPair :: (Buffer, Allocation)

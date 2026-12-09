@@ -1,4 +1,4 @@
-module Hickory.Vulkan.Framing where
+module Hickory.Vulkan.Core.Framing where
 import qualified Data.Vector as V
 import GHC.Word (Word32)
 import Data.List (transpose)

@@ -2,20 +2,20 @@
 {-# LANGUAGE DeriveGeneric, DuplicateRecordFields #-}
 {-# LANGUAGE DataKinds, PatternSynonyms #-}
 
-module Hickory.Vulkan.RenderTarget where
+module Hickory.Vulkan.Core.RenderTarget where
 
 import Vulkan (Format(..), BufferImageCopy (..), ImageSubresourceLayers (..), CommandBuffer, ImageAspectFlagBits (..), Offset3D (..), ImageLayout (..), cmdCopyImageToBuffer, Extent2D (..), Extent3D (..), BufferUsageFlagBits (..), pattern QUEUE_FAMILY_IGNORED, ImageMemoryBarrier(..), ImageSubresourceRange (..), AccessFlagBits (..), PipelineStageFlagBits (..), cmdPipelineBarrier, BufferMemoryBarrier(..), pattern WHOLE_SIZE)
-import Hickory.Vulkan.Types (DescriptorSpec(..), DataBuffer (..), VulkanResources, ViewableImage (..))
+import Hickory.Vulkan.Core.Types (DescriptorSpec(..), DataBuffer (..), VulkanResources, ViewableImage (..))
 import VulkanMemoryAllocator (withMappedMemory)
 import Foreign (peek, plusPtr)
 import Control.Exception (bracket)
 import GHC.Generics (Generic)
-import Hickory.Vulkan.DescriptorSet (withDataBuffer)
+import Hickory.Vulkan.Core.DescriptorSet (withDataBuffer)
 import GHC.Word (Word16)
 import Acquire (Acquire)
 import Vulkan.Zero (Zero(..))
 import Vulkan.CStruct.Extends (SomeStruct(..))
-import Hickory.Vulkan.Framing (FramedResource)
+import Hickory.Vulkan.Core.Framing (FramedResource)
 import Data.Traversable (for)
 
 withImageBuffer :: VulkanResources -> String -> Extent2D -> Int -> FramedResource DescriptorSpec -> Acquire (FramedResource ImageBuffer)

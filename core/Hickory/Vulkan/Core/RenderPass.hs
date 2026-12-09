@@ -2,7 +2,7 @@
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DataKinds, OverloadedLists #-}
 
-module Hickory.Vulkan.RenderPass where
+module Hickory.Vulkan.Core.RenderPass where
 
 -- With VK_KHR_dynamic_rendering, we might not actually need to create
 -- renderpasses and framebuffers
@@ -24,11 +24,11 @@ import Vulkan.Zero
 import qualified Data.Vector as V
 import Data.Generics.Labels ()
 import Control.Monad.IO.Class (MonadIO)
-import Hickory.Vulkan.Types
-import Hickory.Vulkan.Framing (resourceForFrame, FramedResource)
+import Hickory.Vulkan.Core.Types
+import Hickory.Vulkan.Core.Framing (resourceForFrame, FramedResource)
 import Data.Word (Word32)
 import Acquire (Acquire)
-import Hickory.Vulkan.Vulkan (mkAcquire)
+import Hickory.Vulkan.Core.Vulkan (mkAcquire)
 
 renderConfigRenderPass :: RenderConfig -> RenderPass
 renderConfigRenderPass RenderConfig {..} = case renderPassInfo of

@@ -4,7 +4,7 @@ module Hickory.Vulkan.Renderer.Screenshot where
 
 import Vulkan (Format (..), Extent2D, PipelineRenderingCreateInfo (..), SampleCountFlagBits (..))
 import Acquire (Acquire)
-import Hickory.Vulkan.Types (RenderConfig (..), FrameContext (..))
+import Hickory.Vulkan.Core.Types (RenderConfig (..), FrameContext (..))
 import Hickory.Vulkan.Renderer.Renderer (renderToRenderer)
 
 linearFormat :: Format

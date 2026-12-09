@@ -6,19 +6,19 @@ module Hickory.Vulkan.PostProcessing where
 
 import Acquire (Acquire)
 import Data.Generics.Labels ()
-import Hickory.Vulkan.Material (withMaterial, pipelineDefaults, noBlend)
-import Hickory.Vulkan.Framing (FramedResource)
+import Hickory.Vulkan.Core.Material (withMaterial, pipelineDefaults, noBlend)
+import Hickory.Vulkan.Core.Framing (FramedResource)
 import Vulkan.Utils.ShaderQQ.GLSL.Glslang (vert)
 import Hickory.Vulkan.Renderer.ShaderDefinitions
-import Hickory.Vulkan.Types
+import Hickory.Vulkan.Core.Types
 import Data.String.QM (qm)
 import Vulkan.Utils.ShaderQQ.GLSL.Glslang (compileShaderQ)
 import Vulkan (CullModeFlagBits(..), bindings, withDescriptorSetLayout)
 import Hickory.Vulkan.Renderer.Types (PostConstants)
 import Vulkan.Zero (Zero(..))
 import qualified Data.Vector as V
-import Hickory.Vulkan.DescriptorSet (descriptorSetBindings)
-import Hickory.Vulkan.Vulkan (mkAcquire)
+import Hickory.Vulkan.Core.DescriptorSet (descriptorSetBindings)
+import Hickory.Vulkan.Core.Vulkan (mkAcquire)
 
 withPostProcessMaterial :: VulkanResources -> RenderConfig -> FramedResource PointedDescriptorSet -> FramedResource PointedDescriptorSet -> Acquire (Material PostConstants)
 withPostProcessMaterial vulkanResources renderConfig globalDescriptorSet materialDescriptorSet = do

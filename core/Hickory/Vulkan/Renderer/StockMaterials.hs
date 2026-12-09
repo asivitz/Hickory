@@ -8,17 +8,17 @@ module Hickory.Vulkan.Renderer.StockMaterials where
 import Hickory.Vulkan.Renderer.Types (StaticConstants (..), AnimatedConstants (..), RenderTargets (..), GBufferMaterialStack(..), DirectMaterial(..), MaterialConfig (..), MaterialDescriptorSet (..), DecalMaterial (..), DecalConstants)
 import Acquire (Acquire)
 import Control.Monad.IO.Class (liftIO)
-import Hickory.Vulkan.Types (DescriptorSpec (..), PointedDescriptorSet, buf, Material(..), VulkanResources (..), DataBuffer (..), DeviceContext (..))
-import qualified Hickory.Vulkan.Types as HVT
+import Hickory.Vulkan.Core.Types (DescriptorSpec (..), PointedDescriptorSet, buf, Material(..), VulkanResources (..), DataBuffer (..), DeviceContext (..))
+import qualified Hickory.Vulkan.Core.Types as HVT
 import Hickory.Vulkan.Text (MSDFMatConstants (..), msdfVertShader, msdfFragShader)
 import Hickory.Vulkan.Renderer.GBuffer (staticGBufferVertShader, staticGBufferFragShader, animatedGBufferVertShader, animatedGBufferFragShader, staticGBufferShadowVertShader, animatedGBufferShadowVertShader)
 import Hickory.Vulkan.Renderer.ShadowPass (noColorFragShader)
 import Vulkan (BufferUsageFlagBits (..), DescriptorSetLayout, CullModeFlagBits (..), PrimitiveTopology (..))
 import Foreign (Storable, sizeOf)
-import Hickory.Vulkan.DescriptorSet (withDescriptorSet, withDataBuffer)
+import Hickory.Vulkan.Core.DescriptorSet (withDescriptorSet, withDataBuffer)
 import Control.Lens (view)
-import Hickory.Vulkan.Framing (frameResource, FramedResource)
-import Hickory.Vulkan.Material (PipelineOptions (..), withMaterial, pipelineDefaults, noBlend, defaultBlend, colorBlendLeaveAlpha)
+import Hickory.Vulkan.Core.Framing (frameResource, FramedResource)
+import Hickory.Vulkan.Core.Material (PipelineOptions (..), withMaterial, pipelineDefaults, noBlend, defaultBlend, colorBlendLeaveAlpha)
 import qualified Data.Vector as V
 import qualified Hickory.Vulkan.Renderer.ObjectPicking as OP
 import Linear.Matrix (M44)
@@ -31,7 +31,7 @@ import Data.Functor ((<&>))
 import Hickory.Vulkan.Renderer.Decals (decalVertShader, decalFragShader)
 import Hickory.Vulkan.Renderer.Direct (lineVertShader)
 import Hickory.Vulkan.Renderer.Direct (pointVertShader)
-import Hickory.Vulkan.Vulkan (debugName)
+import Hickory.Vulkan.Core.Vulkan (debugName)
 import Control.Monad (when)
 
 standardMaxNumDraws :: Num a => a

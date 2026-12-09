@@ -6,7 +6,7 @@
 {-# HLINT ignore "Use infix" #-}
 {-# LANGUAGE MultiWayIf #-}
 
-module Hickory.Vulkan.Vulkan where
+module Hickory.Vulkan.Core.Vulkan where
 
 #ifdef DEBUG
 import Vulkan (setDebugUtilsObjectNameEXT, DebugUtilsObjectNameInfoEXT (..), objectTypeAndHandle)
@@ -80,7 +80,7 @@ import Acquire (Acquire (..))
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Foldable (for_)
 import Data.Bits ((.|.), (.&.), zeroBits)
-import Hickory.Vulkan.Types (DeviceContext(..), Swapchain (..), VulkanResources (..), ViewableImage (..))
+import Hickory.Vulkan.Core.Types (DeviceContext(..), Swapchain (..), VulkanResources (..), ViewableImage (..))
 import System.Info (os)
 import Data.ByteString (ByteString)
 

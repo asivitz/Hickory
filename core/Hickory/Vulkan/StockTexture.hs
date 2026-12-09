@@ -1,10 +1,10 @@
 module Hickory.Vulkan.StockTexture where
 import qualified Data.Vector.Storable as SV
-import Hickory.Vulkan.Types (VulkanResources (..), DescriptorSpec (..), ViewableImage (..))
+import Hickory.Vulkan.Core.Types (VulkanResources (..), DescriptorSpec (..), ViewableImage (..))
 import Acquire (Acquire)
 import Vulkan (SamplerAddressMode (..), Filter (..), ImageAspectFlagBits (..), Format (..), SamplerMipmapMode (..), ImageViewType (..), Extent3D (..), ImageType (..), ImageCreateFlagBits (..))
-import Hickory.Vulkan.Textures (withImageFromArray, withImageSampler)
-import Hickory.Vulkan.Vulkan (with2DImageView)
+import Hickory.Vulkan.Core.Textures (withImageFromArray, withImageSampler)
+import Hickory.Vulkan.Core.Vulkan (with2DImageView)
 import Codec.Picture (Pixel(..), PixelRGBA8)
 import Data.Bits (Bits(..))
 

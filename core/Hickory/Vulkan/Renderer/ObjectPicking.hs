@@ -4,7 +4,7 @@
 
 module Hickory.Vulkan.Renderer.ObjectPicking where
 
-import Hickory.Vulkan.Vulkan (mkAcquire, withDepthImage, with2DImageView, debugName)
+import Hickory.Vulkan.Core.Vulkan (mkAcquire, withDepthImage, with2DImageView, debugName)
 import Vulkan
   ( Format (..)
   , withRenderPass
@@ -27,17 +27,17 @@ import Vulkan
 import Vulkan.Zero
 import Acquire (Acquire)
 import Data.Generics.Labels ()
-import Hickory.Vulkan.Textures (withIntermediateImage, withImageSampler)
+import Hickory.Vulkan.Core.Textures (withIntermediateImage, withImageSampler)
 import Data.Bits (zeroBits, Bits ((.|.)))
-import Hickory.Vulkan.Material (pipelineDefaults, PipelineOptions(..), withMaterial, defaultBlend)
-import Hickory.Vulkan.Types
-import Hickory.Vulkan.RenderPass (createFramebuffer, renderConfigRenderPass)
+import Hickory.Vulkan.Core.Material (pipelineDefaults, PipelineOptions(..), withMaterial, defaultBlend)
+import Hickory.Vulkan.Core.Types
+import Hickory.Vulkan.Core.RenderPass (createFramebuffer, renderConfigRenderPass)
 import GHC.Generics (Generic)
 import Foreign.Storable.Generic (GStorable)
 import Linear (M44)
 import Data.ByteString (ByteString)
 import Data.Word (Word32)
-import Hickory.Vulkan.Framing (FramedResource)
+import Hickory.Vulkan.Core.Framing (FramedResource)
 import Vulkan.Utils.ShaderQQ.GLSL.Glslang (compileShaderQ)
 import Data.String.QM (qm)
 import Hickory.Vulkan.Renderer.ShaderDefinitions

@@ -2,10 +2,10 @@
 {-# LANGUAGE OverloadedLists #-}
 {-# LANGUAGE DataKinds, PatternSynonyms, OverloadedLabels #-}
 
-module Hickory.Vulkan.Material where
+module Hickory.Vulkan.Core.Material where
 
 import Vulkan.Zero (zero)
-import Hickory.Vulkan.Mesh (bindingDescriptions, attributeDescriptions, attrLocation)
+import Hickory.Vulkan.Core.Mesh (bindingDescriptions, attributeDescriptions, attrLocation)
 import qualified Data.ByteString as B
 import Foreign (sizeOf, castPtr, with, (.|.), Storable)
 import Vulkan
@@ -32,18 +32,18 @@ import Vulkan
   , PipelineDepthStencilStateCreateInfo(..)
   , CompareOp (..), RenderPass, DescriptorSetLayout, PipelineRenderingCreateInfo
   )
-import Hickory.Vulkan.Vulkan (mkAcquire, mkAcquire, createVertShader, createFragShader)
+import Hickory.Vulkan.Core.Vulkan (mkAcquire, mkAcquire, createVertShader, createFragShader)
 import Data.Vector as V
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.UUID.V4 (nextRandom)
 import Data.Generics.Labels ()
 import Control.Lens (view)
 import Data.Word (Word32)
-import Hickory.Vulkan.Framing (FramedResource, resourceForFrame)
+import Hickory.Vulkan.Core.Framing (FramedResource, resourceForFrame)
 import Data.List (sortOn)
 import Acquire (Acquire)
 import Vulkan.CStruct.Extends (SomeStruct(..))
-import Hickory.Vulkan.Types (PointedDescriptorSet, Material (..), RenderConfig (..), VulkanResources (..), Attribute, DeviceContext (..), FrameContext (..))
+import Hickory.Vulkan.Core.Types (PointedDescriptorSet, Material (..), RenderConfig (..), VulkanResources (..), Attribute, DeviceContext (..), FrameContext (..))
 import Data.Maybe (isJust)
 import GHC.Generics (Generic)
 
