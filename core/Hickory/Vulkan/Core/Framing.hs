@@ -10,7 +10,7 @@ import Data.List (transpose)
 type FramedResource a = V.Vector a
 
 framesInFlight :: Int
-framesInFlight = 3
+framesInFlight = 2
 
 resourceForFrame :: Int -> FramedResource a -> a
 resourceForFrame i v = v V.! (fromIntegral i `mod` V.length v)
