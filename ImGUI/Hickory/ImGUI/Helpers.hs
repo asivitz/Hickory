@@ -32,7 +32,7 @@ tripleToV3 (x,y,z) = V3 x y z
 quadToV4 :: (Float, Float, Float, Float) -> V4 Float
 quadToV4 (x,y,z,w) = V4 x y z w
 
-tupleToV2 :: (Float, Float) -> V2 Float
+tupleToV2 :: (a, a) -> V2 a
 tupleToV2 (x,y) = V2 x y
 
 colorToImVec3 :: V4 Float -> ImVec3
@@ -50,7 +50,7 @@ v4ToQuad (V4 r g b a) = (r,g,b,a)
 v3ToTriple :: V3 Float -> (Float, Float, Float)
 v3ToTriple (V3 r g b) = (r,g,b)
 
-v2ToTuple :: V2 Float -> (Float, Float)
+v2ToTuple :: V2 a -> (a, a)
 v2ToTuple (V2 r g) = (r,g)
 
 instance Eq ImVec4 where
