@@ -452,8 +452,8 @@ inputFrameBuilder = do
 
     let gamePadConnections = [(i,b) | InputGamePadConnection i b <- newInputs]
         newGamepadStates = HashMap.fromList [(i, gp) | InputGamePad i gp <- newInputs]
-        gamePadPressed = HashMap.fromListWith (++) [(i, [es]) | InputGamePadButtons state i ess <- newInputs, state == Pressed, es <- ess]
-        gamePadReleased = HashMap.fromListWith (++) [(i, [es]) | InputGamePadButtons state i ess <- newInputs, state == Released, es <- ess]
+        gamePadPressed = HashMap.fromListWith (flip (++)) [(i, [es]) | InputGamePadButtons state i ess <- newInputs, state == Pressed, es <- ess]
+        gamePadReleased = HashMap.fromListWith (flip (++)) [(i, [es]) | InputGamePadButtons state i ess <- newInputs, state == Released, es <- ess]
     modifyIORef' gamepadsRef (HashMap.union newGamepadStates)
     gamePad <- readIORef gamepadsRef
 

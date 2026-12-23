@@ -70,7 +70,7 @@ pollEvents = go []
   where
   go es = do
     SDL.sdlPollEvent >>= \case
-      Nothing -> pure es
+      Nothing -> pure (reverse es)
       Just e -> go (e:es)
 
 sdlFrameBuilder' :: SDL.SDLWindow -> IO [SDL.SDLEvent] -> IO Bool -> IO Bool -> IO SDLHandles
@@ -93,7 +93,7 @@ sdlFrameBuilder' win eventPoller wantCaptureMouse wantCaptureKeyboard = do
   let initialConnectionEvents = HashMap.toList initialGamepads <&> \(i, _) -> InputGamePadConnection (fromIntegral i) True
   inputsRef <- newIORef initialConnectionEvents
 
-  let addInput i = atomicModifyIORef' inputsRef \is -> (i:is, ())
+  let addInput i = atomicModifyIORef' inputsRef \is -> (is ++ [i], ())
   quitSignal <- newIORef False
 
   let rumbleController i left right dur = do
@@ -183,7 +183,7 @@ sdlFrameBuilder' win eventPoller wantCaptureMouse wantCaptureKeyboard = do
             pure $ Just $ InputTouchesDown [(location, ident)]
       _ -> pure Nothing
 
-    modifyIORef' inputsRef (inputEvs++)
+    modifyIORef' inputsRef (++inputEvs)
 
     for_ events \case
       SDL.SDLEventWindow we | we.sdlWindowType == SDL.SDL_EVENT_WINDOW_CLOSE_REQUESTED -> writeIORef quitSignal True
@@ -243,7 +243,7 @@ sdlFrameBuilder' win eventPoller wantCaptureMouse wantCaptureKeyboard = do
       addInput $ InputGamePadButtons Pressed (fromIntegral gcid) [stickButtonPresses]
       addInput $ InputGamePadButtons Released (fromIntegral gcid) [stickButtonReleases]
 
-    atomicModifyIORef' inputsRef (\is -> ([], reverse is))
+    atomicModifyIORef' inputsRef (\is -> ([], is))
   let shouldQuit = readIORef quitSignal
   pure SDLHandles {..}
 
