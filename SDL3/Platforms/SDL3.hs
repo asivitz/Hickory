@@ -133,11 +133,13 @@ sdlFrameBuilder' win eventPoller wantCaptureMouse wantCaptureKeyboard = do
         let SDL.SDLJoystickID joyid = sdlGamepadDeviceWhich
         case sdlGamepadDeviceType of
           SDL.SDL_EVENT_GAMEPAD_ADDED -> do
-            SDL.sdlOpenGamepad sdlGamepadDeviceWhich >>= \case
-              Nothing -> pure Nothing
-              Just gp -> do
-                modifyIORef' indat.gamepads $ HashMap.insert joyid (gp, emptyGamePad)
-                pure $ Just $ InputGamePadConnection (fromIntegral joyid) True
+            known <- HashMap.member joyid <$> readIORef indat.gamepads
+            if known then pure Nothing else
+              SDL.sdlOpenGamepad sdlGamepadDeviceWhich >>= \case
+                Nothing -> pure Nothing
+                Just gp -> do
+                  modifyIORef' indat.gamepads $ HashMap.insert joyid (gp, emptyGamePad)
+                  pure $ Just $ InputGamePadConnection (fromIntegral joyid) True
           SDL.SDL_EVENT_GAMEPAD_REMOVED -> do
             mGp <- fmap fst . HashMap.lookup joyid <$> readIORef indat.gamepads
             for_ mGp \gp -> SDL.sdlCloseGamepad gp
