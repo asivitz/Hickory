@@ -408,20 +408,22 @@ data InputFrame = InputFrame
   deriving (Show, Generic)
 
 instance Semigroup InputFrame where
+  -- old <> new
   a <> b = InputFrame {..}
     where
     delta          = a.delta + b.delta
     pressedKeys    = a.pressedKeys `E.union` b.pressedKeys
     releasedKeys   = a.releasedKeys `E.union` b.releasedKeys
-    heldKeys       = (b.heldKeys `E.union` a.pressedKeys) E.\\ a.releasedKeys
+    -- heldKeys       = (b.heldKeys `E.union` a.pressedKeys) E.\\ a.releasedKeys
+    heldKeys       = b.heldKeys
     touchesDown    = a.touchesDown <> b.touchesDown
     touchesUp      = a.touchesUp   <> b.touchesUp
     touchesLoc     = a.touchesLoc  <> b.touchesLoc
     gamePadPressed     = HashMap.unionWith (++) a.gamePadPressed b.gamePadPressed
     gamePadReleased    = HashMap.unionWith (++) a.gamePadReleased b.gamePadReleased
-    gamePad            = HashMap.union a.gamePad b.gamePad
+    gamePad            = b.gamePad
     gamePadConnections = a.gamePadConnections <> b.gamePadConnections
-    frameNum       = b.frameNum
+    frameNum       = a.frameNum
 
 instance Monoid InputFrame where
   mempty = InputFrame {..}
